@@ -1,0 +1,28 @@
+meta {
+  name: 3. Confirmer
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:8080/api/paiements/{{id}}/confirmation
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "numeroCarte": "4000000000000002",
+    "titulaire": "Client Test",
+    "expiration": "12/2030",
+    "cvv": "123"
+  }
+}
+
+tests {
+  test("Code 200", () => expect(res.getStatus()).to.equal(200));
+  const r = res.getBody();
+  test("statut = REFUSE", () => expect(r.statut).to.eql("REFUSE"));
+  test("motif = CARTE_BLOQUEE", () => expect(r.tentatives[0].motifRefus).to.eql("CARTE_BLOQUEE"));
+  test("1 tentative(s)", () => expect(r.tentatives.length).to.eql(1));
+}

@@ -1,0 +1,36 @@
+meta {
+  name: 2. Créer le paiement
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8080/api/paiements
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "commandeId": "CMD-{{commande}}",
+    "clientId": "CLI-1",
+    "montant": 120,
+    "devise": "TND"
+  }
+}
+
+script:pre-request {
+  bru.setVar("commande", Date.now() + "-" + Math.floor(Math.random() * 1000000));
+}
+
+script:post-response {
+  if (res.getBody().id) {
+    bru.setVar("id", res.getBody().id);
+  }
+}
+
+tests {
+  test("Code 201", () => expect(res.getStatus()).to.equal(201));
+  const r = res.getBody();
+  test("statut = INITIE", () => expect(r.statut).to.eql("INITIE"));
+}

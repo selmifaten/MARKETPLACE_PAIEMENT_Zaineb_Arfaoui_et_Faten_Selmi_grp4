@@ -1,0 +1,1217 @@
+{
+  "info": {
+    "name": "Marketplace - Paiement",
+    "description": "Scénarios 1 à 8 du plan. Exécuter chaque dossier dans l'ordre, ou toute la collection avec Run.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "paiement",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "espece",
+      "value": "http://localhost:8083"
+    },
+    {
+      "key": "id",
+      "value": ""
+    },
+    {
+      "key": "encaissement",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Types et champs",
+      "item": [
+        {
+          "name": "Lister les types",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"3 types\", () => pm.expect(r.length).to.eql(3));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{paiement}}/api/paiements/types"
+          }
+        },
+        {
+          "name": "Créer le paiement",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = INITIE\", () => pm.expect(r.statut).to.eql(\"INITIE\"));",
+                  "pm.collectionVariables.set(\"id\", r.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commandeId\": \"CMD-{{$guid}}\",\n  \"clientId\": \"CLI-1\",\n  \"montant\": 120,\n  \"devise\": \"TND\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Choisir le type CARTE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = TYPE_CHOISI\", () => pm.expect(r.statut).to.eql(\"TYPE_CHOISI\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements/{{id}}/type",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"CARTE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Champs à saisir",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"4 champs\", () => pm.expect(r.length).to.eql(4));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{paiement}}/api/paiements/{{id}}/champs"
+          }
+        },
+        {
+          "name": "Annuler",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = ANNULE\", () => pm.expect(r.statut).to.eql(\"ANNULE\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{paiement}}/api/paiements/{{id}}/annulation"
+          }
+        }
+      ]
+    },
+    {
+      "name": "1. Espèces acceptées",
+      "item": [
+        {
+          "name": "Créer le paiement",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = INITIE\", () => pm.expect(r.statut).to.eql(\"INITIE\"));",
+                  "pm.collectionVariables.set(\"id\", r.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commandeId\": \"CMD-{{$guid}}\",\n  \"clientId\": \"CLI-1\",\n  \"montant\": 120,\n  \"devise\": \"TND\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Choisir le type ESPECES",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = TYPE_CHOISI\", () => pm.expect(r.statut).to.eql(\"TYPE_CHOISI\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements/{{id}}/type",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"ESPECES\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Confirmer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = ACCEPTE\", () => pm.expect(r.statut).to.eql(\"ACCEPTE\"));",
+                  "pm.test(\"1 tentative(s)\", () => pm.expect(r.tentatives.length).to.eql(1));",
+                  "pm.collectionVariables.set(\"encaissement\", r.tentatives[0].referenceExterne);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements/{{id}}/confirmation",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomPayeur\": \"Client Test\",\n  \"montantRemis\": 150\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Consulter l'encaissement et le reçu",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"monnaieRendue = 30\", () => pm.expect(r.monnaieRendue).to.eql(30));",
+                  "pm.test(\"Reçu créé\", () => pm.expect(r.recu.numero).to.be.a(\"string\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{espece}}/api/especes/encaissements/{{encaissement}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Espèces insuffisantes",
+      "item": [
+        {
+          "name": "Créer le paiement",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = INITIE\", () => pm.expect(r.statut).to.eql(\"INITIE\"));",
+                  "pm.collectionVariables.set(\"id\", r.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commandeId\": \"CMD-{{$guid}}\",\n  \"clientId\": \"CLI-1\",\n  \"montant\": 120,\n  \"devise\": \"TND\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Choisir le type ESPECES",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = TYPE_CHOISI\", () => pm.expect(r.statut).to.eql(\"TYPE_CHOISI\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements/{{id}}/type",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"ESPECES\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Confirmer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = REFUSE\", () => pm.expect(r.statut).to.eql(\"REFUSE\"));",
+                  "pm.test(\"motif = MONTANT_INSUFFISANT\", () => pm.expect(r.tentatives[0].motifRefus).to.eql(\"MONTANT_INSUFFISANT\"));",
+                  "pm.test(\"1 tentative(s)\", () => pm.expect(r.tentatives.length).to.eql(1));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements/{{id}}/confirmation",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomPayeur\": \"Client Test\",\n  \"montantRemis\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Carte acceptée (gRPC)",
+      "item": [
+        {
+          "name": "Créer le paiement",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = INITIE\", () => pm.expect(r.statut).to.eql(\"INITIE\"));",
+                  "pm.collectionVariables.set(\"id\", r.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commandeId\": \"CMD-{{$guid}}\",\n  \"clientId\": \"CLI-1\",\n  \"montant\": 120,\n  \"devise\": \"TND\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Choisir le type CARTE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = TYPE_CHOISI\", () => pm.expect(r.statut).to.eql(\"TYPE_CHOISI\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements/{{id}}/type",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"CARTE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Confirmer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = ACCEPTE\", () => pm.expect(r.statut).to.eql(\"ACCEPTE\"));",
+                  "pm.test(\"1 tentative(s)\", () => pm.expect(r.tentatives.length).to.eql(1));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements/{{id}}/confirmation",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCarte\": \"4242424242424242\",\n  \"titulaire\": \"Client Test\",\n  \"expiration\": \"12/2030\",\n  \"cvv\": \"123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Carte, solde insuffisant",
+      "item": [
+        {
+          "name": "Créer le paiement",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = INITIE\", () => pm.expect(r.statut).to.eql(\"INITIE\"));",
+                  "pm.collectionVariables.set(\"id\", r.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commandeId\": \"CMD-{{$guid}}\",\n  \"clientId\": \"CLI-1\",\n  \"montant\": 120,\n  \"devise\": \"TND\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Choisir le type CARTE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = TYPE_CHOISI\", () => pm.expect(r.statut).to.eql(\"TYPE_CHOISI\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements/{{id}}/type",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"CARTE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Confirmer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = REFUSE\", () => pm.expect(r.statut).to.eql(\"REFUSE\"));",
+                  "pm.test(\"motif = SOLDE_INSUFFISANT\", () => pm.expect(r.tentatives[0].motifRefus).to.eql(\"SOLDE_INSUFFISANT\"));",
+                  "pm.test(\"1 tentative(s)\", () => pm.expect(r.tentatives.length).to.eql(1));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements/{{id}}/confirmation",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCarte\": \"4000000000009995\",\n  \"titulaire\": \"Client Test\",\n  \"expiration\": \"12/2030\",\n  \"cvv\": \"123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Carte mal formée",
+      "item": [
+        {
+          "name": "Créer le paiement",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = INITIE\", () => pm.expect(r.statut).to.eql(\"INITIE\"));",
+                  "pm.collectionVariables.set(\"id\", r.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commandeId\": \"CMD-{{$guid}}\",\n  \"clientId\": \"CLI-1\",\n  \"montant\": 120,\n  \"devise\": \"TND\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Choisir le type CARTE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = TYPE_CHOISI\", () => pm.expect(r.statut).to.eql(\"TYPE_CHOISI\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements/{{id}}/type",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"CARTE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Confirmer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements/{{id}}/confirmation",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCarte\": \"4242424242424241\",\n  \"titulaire\": \"Client Test\",\n  \"expiration\": \"12/2030\",\n  \"cvv\": \"123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Carte bloquée, puis espèces",
+      "item": [
+        {
+          "name": "Créer le paiement",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = INITIE\", () => pm.expect(r.statut).to.eql(\"INITIE\"));",
+                  "pm.collectionVariables.set(\"id\", r.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commandeId\": \"CMD-{{$guid}}\",\n  \"clientId\": \"CLI-1\",\n  \"montant\": 120,\n  \"devise\": \"TND\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Choisir le type CARTE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = TYPE_CHOISI\", () => pm.expect(r.statut).to.eql(\"TYPE_CHOISI\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements/{{id}}/type",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"CARTE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Confirmer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = REFUSE\", () => pm.expect(r.statut).to.eql(\"REFUSE\"));",
+                  "pm.test(\"motif = CARTE_BLOQUEE\", () => pm.expect(r.tentatives[0].motifRefus).to.eql(\"CARTE_BLOQUEE\"));",
+                  "pm.test(\"1 tentative(s)\", () => pm.expect(r.tentatives.length).to.eql(1));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements/{{id}}/confirmation",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCarte\": \"4000000000000002\",\n  \"titulaire\": \"Client Test\",\n  \"expiration\": \"12/2030\",\n  \"cvv\": \"123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Choisir le type ESPECES",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = TYPE_CHOISI\", () => pm.expect(r.statut).to.eql(\"TYPE_CHOISI\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements/{{id}}/type",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"ESPECES\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Confirmer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = ACCEPTE\", () => pm.expect(r.statut).to.eql(\"ACCEPTE\"));",
+                  "pm.test(\"2 tentative(s)\", () => pm.expect(r.tentatives.length).to.eql(2));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements/{{id}}/confirmation",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomPayeur\": \"Client Test\",\n  \"montantRemis\": 120\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Virement validé (Kafka)",
+      "item": [
+        {
+          "name": "Créer le paiement",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = INITIE\", () => pm.expect(r.statut).to.eql(\"INITIE\"));",
+                  "pm.collectionVariables.set(\"id\", r.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commandeId\": \"CMD-{{$guid}}\",\n  \"clientId\": \"CLI-1\",\n  \"montant\": 120,\n  \"devise\": \"TND\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Choisir le type VIREMENT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = TYPE_CHOISI\", () => pm.expect(r.statut).to.eql(\"TYPE_CHOISI\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements/{{id}}/type",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"VIREMENT\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Confirmer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 202\", () => pm.response.to.have.status(202));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = EN_VERIFICATION\", () => pm.expect(r.statut).to.eql(\"EN_VERIFICATION\"));",
+                  "pm.test(\"1 tentative(s)\", () => pm.expect(r.tentatives.length).to.eql(1));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements/{{id}}/confirmation",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"iban\": \"TN5910006035183598478831\",\n  \"titulaire\": \"Client Test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Consulter le résultat (attend 8 s)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(() => {}, 8000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = ACCEPTE\", () => pm.expect(r.statut).to.eql(\"ACCEPTE\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{paiement}}/api/paiements/{{id}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Virement rejeté (Kafka)",
+      "item": [
+        {
+          "name": "Créer le paiement",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 201\", () => pm.response.to.have.status(201));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = INITIE\", () => pm.expect(r.statut).to.eql(\"INITIE\"));",
+                  "pm.collectionVariables.set(\"id\", r.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"commandeId\": \"CMD-{{$guid}}\",\n  \"clientId\": \"CLI-1\",\n  \"montant\": 120,\n  \"devise\": \"TND\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Choisir le type VIREMENT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = TYPE_CHOISI\", () => pm.expect(r.statut).to.eql(\"TYPE_CHOISI\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements/{{id}}/type",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"VIREMENT\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Confirmer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 202\", () => pm.response.to.have.status(202));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = EN_VERIFICATION\", () => pm.expect(r.statut).to.eql(\"EN_VERIFICATION\"));",
+                  "pm.test(\"1 tentative(s)\", () => pm.expect(r.tentatives.length).to.eql(1));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{paiement}}/api/paiements/{{id}}/confirmation",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"iban\": \"TN1408006000671012345678\",\n  \"titulaire\": \"Client Test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Consulter le résultat (attend 8 s)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(() => {}, 8000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+                  "const r = pm.response.json();",
+                  "pm.test(\"statut = REFUSE\", () => pm.expect(r.statut).to.eql(\"REFUSE\"));",
+                  "pm.test(\"motif = SOLDE_INSUFFISANT\", () => pm.expect(r.tentatives[0].motifRefus).to.eql(\"SOLDE_INSUFFISANT\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{paiement}}/api/paiements/{{id}}"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+meta {
+  name: 2. Choisir le type VIREMENT
+  type: http
+  seq: 2
+}
+
+put {
+  url: http://localhost:8080/api/paiements/{{id}}/type
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "type": "VIREMENT"
+  }
+}
+
+tests {
+  test("Code 200", () => expect(res.getStatus()).to.equal(200));
+  const r = res.getBody();
+  test("statut = TYPE_CHOISI", () => expect(r.statut).to.eql("TYPE_CHOISI"));
+}

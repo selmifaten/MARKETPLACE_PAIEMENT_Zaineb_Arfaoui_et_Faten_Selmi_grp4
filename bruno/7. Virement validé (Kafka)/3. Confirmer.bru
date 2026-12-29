@@ -1,0 +1,25 @@
+meta {
+  name: 3. Confirmer
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:8080/api/paiements/{{id}}/confirmation
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "iban": "TN5910006035183598478831",
+    "titulaire": "Client Test"
+  }
+}
+
+tests {
+  test("Code 202", () => expect(res.getStatus()).to.equal(202));
+  const r = res.getBody();
+  test("statut = EN_VERIFICATION", () => expect(r.statut).to.eql("EN_VERIFICATION"));
+  test("1 tentative(s)", () => expect(r.tentatives.length).to.eql(1));
+}

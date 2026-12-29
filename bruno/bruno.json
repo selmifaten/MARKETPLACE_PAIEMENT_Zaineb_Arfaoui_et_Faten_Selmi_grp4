@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Marketplace - Paiement",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

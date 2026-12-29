@@ -1,0 +1,18 @@
+meta {
+  name: 4. Consulter l'encaissement et le reçu
+  type: http
+  seq: 4
+}
+
+get {
+  url: http://localhost:8083/api/especes/encaissements/{{encaissement}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("Code 200", () => expect(res.getStatus()).to.equal(200));
+  const r = res.getBody();
+  test("monnaieRendue = 30", () => expect(r.monnaieRendue).to.eql(30));
+  test("Reçu créé", () => expect(r.recu.numero).to.be.a("string"));
+}

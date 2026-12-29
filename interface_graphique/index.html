@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payer une commande</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="barre">
+    <span class="marque">Marketplace</span>
+    <nav aria-label="Pages">
+      <a href="index.html" aria-current="page">Payer</a>
+      <a href="suivi.html">Suivre une commande</a>
+    </nav>
+  </header>
+
+  <main class="caisse">
+    <section class="scene" aria-live="polite">
+      <p id="erreur" class="erreur" role="alert" hidden></p>
+
+      <!-- Ecran 1 : la commande -->
+      <form id="ecran-commande" class="ecran" novalidate hidden>
+        <h1>Quelle commande payez-vous ?</h1>
+        <div class="champs">
+          <label>Numéro de commande <input name="commandeId" required maxlength="255" autocomplete="off"></label>
+          <label>Client <input name="clientId" required maxlength="255" value="CLI-1" autocomplete="off"></label>
+          <label>Montant en dinars (TND) <input name="montant" required inputmode="decimal" value="120" autocomplete="off"></label>
+        </div>
+        <div class="actions"><button class="principal">Créer le paiement</button></div>
+      </form>
+
+      <!-- Ecran 2 : le type de paiement -->
+      <div id="ecran-type" class="ecran" hidden>
+        <h1>Comment voulez-vous payer ?</h1>
+        <div id="types" class="types"></div>
+        <div class="actions"><button type="button" class="discret" data-action="annuler">Annuler le paiement</button></div>
+      </div>
+
+      <!-- Ecran 3 : les informations, selon le type -->
+      <form id="ecran-infos" class="ecran" novalidate hidden>
+        <h1 id="titre-infos"></h1>
+        <p class="note">Données fictives uniquement. Ne saisissez jamais une vraie carte ou un vrai compte.</p>
+        <div id="exemples" class="exemples" role="group" aria-label="Exemples à tester"></div>
+        <div id="champs" class="champs"></div>
+        <div class="actions">
+          <button class="principal" id="bouton-confirmer">Confirmer le paiement</button>
+          <button type="button" class="discret" id="changer-type">Changer de moyen de paiement</button>
+        </div>
+      </form>
+
+      <!-- Ecran 4 : le résultat -->
+      <div id="ecran-resultat" class="ecran" hidden>
+        <h1 id="titre-resultat"></h1>
+        <p id="texte-resultat"></p>
+        <div id="attente" class="attente" hidden><span></span></div>
+        <div id="actions-resultat" class="actions"></div>
+      </div>
+    </section>
+
+    <aside id="ticket" class="ticket" aria-label="Ticket du paiement"></aside>
+  </main>
+
+  <section class="journal">
+    <h2>Échanges avec paiement-service</h2>
+    <p id="journal-vide">Les requêtes envoyées par les deux pages s'afficheront ici.</p>
+    <ol id="journal"></ol>
+  </section>
+
+  <script src="commun.js"></script>
+  <script src="payer.js"></script>
+</body>
+</html>

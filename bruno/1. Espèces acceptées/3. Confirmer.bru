@@ -1,0 +1,31 @@
+meta {
+  name: 3. Confirmer
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:8080/api/paiements/{{id}}/confirmation
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nomPayeur": "Client Test",
+    "montantRemis": 150
+  }
+}
+
+script:post-response {
+  if (res.getBody().tentatives) {
+    bru.setVar("encaissement", res.getBody().tentatives[0].referenceExterne);
+  }
+}
+
+tests {
+  test("Code 200", () => expect(res.getStatus()).to.equal(200));
+  const r = res.getBody();
+  test("statut = ACCEPTE", () => expect(r.statut).to.eql("ACCEPTE"));
+  test("1 tentative(s)", () => expect(r.tentatives.length).to.eql(1));
+}

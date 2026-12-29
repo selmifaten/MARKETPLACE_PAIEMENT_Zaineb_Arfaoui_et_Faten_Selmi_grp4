@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" font-family="Segoe UI, Arial, sans-serif" font-size="15" fill="#1f2937">
+  <defs>
+    <marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M1,1 L9,5 L1,9" fill="none" stroke="#1f2937" stroke-width="1.4"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="700" fill="#ffffff"/>
+
+  <!-- Frontiere du systeme -->
+  <rect x="170" y="30" width="620" height="640" fill="#fafafa" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="480" y="58" text-anchor="middle" font-weight="600" font-size="17">Sous-domaine Paiement (Marketplace)</text>
+
+  <!-- Acteur Client -->
+  <g stroke="#1f2937" stroke-width="2" fill="none">
+    <circle cx="80" cy="112" r="14"/>
+    <path d="M80,126 V166 M55,140 H105 M80,166 L60,196 M80,166 L100,196"/>
+  </g>
+  <text x="80" y="218" text-anchor="middle" font-weight="600">Client</text>
+  <line x1="110" y1="150" x2="220" y2="150" stroke="#1f2937" stroke-width="1.5"/>
+
+  <!-- Systeme externe -->
+  <rect x="835" y="108" width="150" height="84" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="910" y="130" text-anchor="middle" font-size="13">«système externe»</text>
+  <text x="910" y="153" text-anchor="middle" font-weight="600" font-size="14">Vérificateur</text>
+  <text x="910" y="175" text-anchor="middle" font-size="13">(simulé en local)</text>
+  <line x1="770" y1="150" x2="835" y2="150" stroke="#1f2937" stroke-width="1.5"/>
+
+  <!-- Cas d'utilisation -->
+  <g fill="#ffffff" stroke="#1f2937" stroke-width="1.5">
+    <ellipse cx="330" cy="150" rx="110" ry="36" fill="#fde2ec"/>
+    <ellipse cx="660" cy="150" rx="110" ry="36"/>
+    <ellipse cx="330" cy="300" rx="110" ry="36"/>
+    <ellipse cx="330" cy="450" rx="125" ry="36"/>
+    <ellipse cx="270" cy="610" rx="80" ry="34"/>
+    <ellipse cx="460" cy="610" rx="80" ry="34"/>
+    <ellipse cx="650" cy="610" rx="80" ry="34"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="330" y="155">Confirmer paiement</text>
+    <text x="660" y="155">Vérifier le paiement</text>
+    <text x="330" y="305">Saisir informations</text>
+    <text x="330" y="455">Choisir type de paiement</text>
+    <text x="270" y="615">Espèces</text>
+    <text x="460" y="615">Virement</text>
+    <text x="650" y="615">Carte</text>
+  </g>
+
+  <!-- Include -->
+  <g stroke="#1f2937" stroke-width="1.4" stroke-dasharray="7 5" fill="none">
+    <line x1="440" y1="150" x2="549" y2="150" marker-end="url(#fleche)"/>
+    <line x1="330" y1="186" x2="330" y2="263" marker-end="url(#fleche)"/>
+    <line x1="330" y1="336" x2="330" y2="413" marker-end="url(#fleche)"/>
+  </g>
+  <g font-size="13" font-style="italic">
+    <text x="495" y="140" text-anchor="middle">«include»</text>
+    <text x="342" y="230">«include»</text>
+    <text x="342" y="380">«include»</text>
+  </g>
+
+  <!-- Generalisation -->
+  <g stroke="#1f2937" stroke-width="1.5" fill="none">
+    <path d="M330,504 V538 M270,538 H650 M270,538 V576 M460,538 V576 M650,538 V576"/>
+    <path d="M330,487 L320,504 H340 Z" fill="#ffffff"/>
+  </g>
+  <text x="352" y="528" font-size="13" font-style="italic">généralisation</text>
+</svg>

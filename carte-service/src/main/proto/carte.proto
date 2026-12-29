@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "tn.tp.dev.carte.grpc";
+
+service CarteService {
+  rpc AutoriserPaiement (AutorisationRequest) returns (AutorisationResponse);
+  rpc ConsulterAutorisation (ConsultationRequest) returns (AutorisationResponse);
+}
+
+message AutorisationRequest {
+  string tentative_id = 1;
+  int64 montant_millimes = 2;
+  string devise = 3;
+  string numero_carte = 4;
+  string titulaire = 5;
+  string expiration = 6;
+  string cvv = 7;
+}
+
+message ConsultationRequest {
+  string tentative_id = 1;
+}
+
+message AutorisationResponse {
+  string tentative_id = 1;
+  bool autorisee = 2;
+  string numero_autorisation = 3;
+  string motif_refus = 4;
+}

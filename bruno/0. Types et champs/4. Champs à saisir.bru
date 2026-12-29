@@ -1,0 +1,17 @@
+meta {
+  name: 4. Champs à saisir
+  type: http
+  seq: 4
+}
+
+get {
+  url: http://localhost:8080/api/paiements/{{id}}/champs
+  body: none
+  auth: none
+}
+
+tests {
+  test("Code 200", () => expect(res.getStatus()).to.equal(200));
+  const r = res.getBody();
+  test("4 champs", () => expect(r.length).to.eql(4));
+}

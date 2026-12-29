@@ -1,0 +1,23 @@
+meta {
+  name: 4. Choisir le type ESPECES
+  type: http
+  seq: 4
+}
+
+put {
+  url: http://localhost:8080/api/paiements/{{id}}/type
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "type": "ESPECES"
+  }
+}
+
+tests {
+  test("Code 200", () => expect(res.getStatus()).to.equal(200));
+  const r = res.getBody();
+  test("statut = TYPE_CHOISI", () => expect(r.statut).to.eql("TYPE_CHOISI"));
+}

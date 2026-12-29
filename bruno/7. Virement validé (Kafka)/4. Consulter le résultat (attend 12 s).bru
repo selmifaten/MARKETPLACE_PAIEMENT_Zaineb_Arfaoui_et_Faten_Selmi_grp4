@@ -1,0 +1,26 @@
+meta {
+  name: 4. Consulter le résultat (attend 12 s)
+  type: http
+  seq: 4
+}
+
+get {
+  url: http://localhost:8080/api/paiements/{{id}}
+  body: none
+  auth: none
+}
+
+script:pre-request {
+  // Laisse a la banque simulee le temps de repondre
+  if (bru.sleep) {
+    await bru.sleep(12000);
+  } else {
+    await new Promise((fin) => setTimeout(fin, 12000));
+  }
+}
+
+tests {
+  test("Code 200", () => expect(res.getStatus()).to.equal(200));
+  const r = res.getBody();
+  test("statut = ACCEPTE", () => expect(r.statut).to.eql("ACCEPTE"));
+}
