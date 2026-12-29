@@ -1,7 +1,5 @@
 # Sous-domaine Paiement : guide de démonstration
 
-La conception (use case, langage ubiquitaire, éléments DDD) est dans [PLANIFICATION.md](PLANIFICATION.md).
-
 ## 1. Prérequis
 
 À installer sur le PC avant de lancer l'application :
@@ -42,7 +40,7 @@ Ces ports doivent être libres.
 
 ## 3. Lancer l'application
 
-Ouvrez cinq terminaux PowerShell dans le dossier `devacancee`, et suivez cet ordre.
+Ouvrez cinq terminaux PowerShell dans le dossier, et suivez cet ordre.
 
 ### Étape 1 : lancer Kafka
 
